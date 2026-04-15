@@ -1,0 +1,317 @@
+m255
+K4
+z2
+!s12c _opt
+Z0 !s99 nomlopt
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dF:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim
+T_opt
+!i145 1
+!i144 0
+!s110 1774442802
+VR1dIYT@iiQOckY1^70eHc0
+04 10 4 work tb_aes_256 fast 0
+=1-346f24c59259-69c3d931-1f5-1954
+R0
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U325 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L work -L work_lib -L lpm_ver -L sgate_ver -L altera_ver -L altera_mf_ver -L altera_lnsim_ver -L tennm_ver -L tennm_sm_hps_ver -L tennm_sm4_hssi_ver -L tennm_revb_hvio_ver -L tennm_revb_io96_ver -L altera_s10_user_rst_clkgate_1949 -L reset_release_ip -L pdipss_work -L work -L rtl_work +acc
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+vaes_encrypt
+2F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v
+Z2 !s110 1774442768
+!i10b 1
+!s100 c6[F^cTf<=hOmoY92^nhg3
+I>VcPIWAoC1UWHdbgV_U@]1
+R1
+Z3 w1656107520
+8F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v
+!i122 5
+L0 1 86
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+Z5 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z6 !s108 1774442768.000000
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v|
+!i113 0
+Z7 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z8 !s92 -work work +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z9 tCvgOpt 0 defaultOptions 1085333592
+vbaud_generator
+2F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v
+Z10 !s110 1774442769
+!i10b 1
+!s100 TFDA2<8;_acQTM[T8Ae``1
+Ih8nRPNXXXRoHg@X6I18GE2
+R1
+w1773554144
+8F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v
+FF:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v
+!i122 9
+L0 9 22
+R4
+R5
+r1
+!s85 0
+31
+Z11 !s108 1774442769.000000
+!s107 F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v|
+!i113 0
+R7
+Z12 !s92 -work work +incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1 -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R9
+vg_transform
+2F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v
+R2
+!i10b 1
+!s100 hn3z?S7`o_EhVH4V3:om[3
+I4mEP0G57A`ER>=Fd1Wd6m3
+R1
+R3
+8F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v
+!i122 4
+L0 1 22
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v|
+!i113 0
+R7
+R8
+R9
+vmix_col
+2F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v
+R2
+!i10b 1
+!s100 cbl_4m3j4OiRNAnL`ZoU]1
+IAE00kVR9oGoZ2gh1g?IZa3
+R1
+R3
+8F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v
+!i122 3
+L0 1 40
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v|
+!i113 0
+R7
+R8
+R9
+vnco
+2F:/lab/AES_256/AES_256_V1/src/uart/nco.v
+R10
+!i10b 1
+!s100 HVC_[`gdXA5OYV]ES2AJ43
+IkKTz660kD;ZhQ;0EN1LlY1
+R1
+w1773554129
+8F:/lab/AES_256/AES_256_V1/src/uart/nco.v
+FF:/lab/AES_256/AES_256_V1/src/uart/nco.v
+!i122 8
+L0 9 30
+R4
+R5
+r1
+!s85 0
+31
+R11
+!s107 F:/lab/AES_256/AES_256_V1/src/uart/nco.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/uart/nco.v|
+!i113 0
+R7
+R12
+R9
+vrcon
+2F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v
+R2
+!i10b 1
+!s100 MiPO=n>AOL9_Z3oi::lC?2
+IYATniiGkD4eP_V<ol90b22
+R1
+R3
+8F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v
+!i122 2
+L0 1 20
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v|
+!i113 0
+R7
+R8
+R9
+vsbox
+Z13 2F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v
+R2
+!i10b 1
+!s100 :P8KPhIH69D^:R@@MRjV71
+I7KKCRLaSOiL^@>EVTcfJ12
+R1
+R3
+Z14 8F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v
+Z15 FF:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v
+!i122 1
+L0 14 263
+R4
+R5
+r1
+!s85 0
+31
+R6
+Z16 !s107 F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v|
+Z17 !s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v|
+!i113 0
+R7
+R8
+R9
+vsbox_32bit
+R13
+R2
+!i10b 1
+!s100 ]PHg7zz9GhDTj1>>[U3YQ0
+INBoDjULZeHAW]6A<feOo23
+R1
+R3
+R14
+R15
+!i122 1
+L0 1 12
+R4
+R5
+r1
+!s85 0
+31
+R6
+R16
+R17
+!i113 0
+R7
+R8
+R9
+vshift_rows
+2F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v
+R2
+!i10b 1
+!s100 gBGABBPiFo9lO@@_XJl<21
+IMc01hTYnjIhHLJZ=;a;R10
+R1
+R3
+8F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v
+!i122 0
+L0 1 29
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v|
+!i113 0
+R7
+R8
+R9
+vtb_aes_256
+2F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v
+R10
+!i10b 1
+!s100 kAUeYDYA2U3F6SSL^mCd02
+I`4AP[m>RcG38ILbYZ7KSH2
+R1
+w1774430767
+8F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v
+FF:/lab/AES_256/AES_256_V1/src/aes_256_tb.v
+!i122 11
+L0 3 144
+R4
+R5
+r1
+!s85 0
+31
+R11
+!s107 F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v|
+!i113 0
+R7
+!s92 -work work +incdir+F:/lab/AES_256/AES_256_V1/src+F:/lab/AES_256/AES_256_V1 -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R9
+vuart_rx
+2F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v
+R10
+!i10b 1
+!s100 l<T4PNWm:G:5mEP>cgnP50
+IRGnOJh0jDY^?[YQo;Nz0K1
+R1
+w1773554171
+8F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v
+FF:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v
+!i122 7
+L0 8 112
+R4
+R5
+r1
+!s85 0
+31
+R11
+!s107 F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v|
+!i113 0
+R7
+R12
+R9
+vuart_tx
+2F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v
+R2
+!i10b 1
+!s100 2gz:SfWMFo0Z<[De5ED[_2
+IR`ebH:Do1jH`cHd^Z<[GH3
+R1
+w1773554632
+8F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v
+FF:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v
+!i122 6
+L0 8 97
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v|
+!s90 -reportprogress|300|-work|work|+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1|F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v|
+!i113 0
+R7
+R12
+R9

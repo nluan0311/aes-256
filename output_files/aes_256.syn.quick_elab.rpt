@@ -1,0 +1,173 @@
+Synthesis report
+Wed Mar 25 16:18:08 2026
+Quartus Prime Version 25.3.1 Build 100 12/19/2025 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Design Analysis Summary
+  3. Design Analysis Source Files Read
+  4. Parameter Settings for User Entity baud_generator Instance: u_baud_gen
+  5. Parameter Settings for User Entity nco Instance: u_baud_gen|u_nco
+  6. Warnings for src/aes_256/aes_encrypt.v
+  7. Warnings for src/aes_256/mix_col.v
+  8. Warnings for top.v
+  9. Design Analysis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++----------------------------------------------------------------+
+; Design Analysis Summary                                        ;
++------------------------+---------------------------------------+
+; Design Analysis Status ; Successful - Wed Mar 25 16:18:08 2026 ;
+; Revision Name          ; aes_256                               ;
+; Top-level Entity Name  ; top                                   ;
+; Family                 ; Agilex 5                              ;
++------------------------+---------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Design Analysis Source Files Read                                                                                                                                                                                                                                                                                                                                                                                                ;
++--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+----------------------------------+---------------------+----------------------------------+----------------------------------+
+; File Name with User-Entered Path                                                                 ; File Type                                                                   ; File Name with Absolute Path                                                                                     ; Library                          ; IP Source           ; Include Files                    ; MD5                              ;
++--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+----------------------------------+---------------------+----------------------------------+----------------------------------+
+; src/aes_256/shift_rows.v                                                                         ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v                                                               ;                                  ;                     ;                                  ; 7597817642a6750d51683ed161a76205 ;
+; src/aes_256/sbox.v                                                                               ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v                                                                     ;                                  ;                     ;                                  ; 1caeaaac7189b17658718625050f79bf ;
+; src/aes_256/rcon.v                                                                               ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v                                                                     ;                                  ;                     ;                                  ; 9d6c00b100e552c96511fcc389293e60 ;
+; src/aes_256/mix_col.v                                                                            ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v                                                                  ;                                  ;                     ;                                  ; a759501c6f37d26f075bb4cff59aa2d1 ;
+; src/aes_256/g_transform.v                                                                        ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v                                                              ;                                  ;                     ;                                  ; 8e2a11ee6bfbeef4772074ca359611bb ;
+; src/aes_256/aes_encrypt.v                                                                        ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v                                                              ;                                  ;                     ;                                  ; e07b15010a62cece7546ed6d1a7f1abd ;
+; src/uart/uart_tx.v                                                                               ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v                                                                     ;                                  ;                     ;                                  ; f4e12db4eda72adf1bf32b3adf1a9126 ;
+; src/uart/uart_rx.v                                                                               ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v                                                                     ;                                  ;                     ;                                  ; b2eef3eb79e339747b38e1bbb5171f8b ;
+; src/uart/nco.v                                                                                   ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/uart/nco.v                                                                         ;                                  ;                     ;                                  ; 7339f0748cdd4b18136ad55914cfd837 ;
+; src/uart/baud_generator.v                                                                        ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v                                                              ;                                  ;                     ;                                  ; a35bd130079b7bdee69baccbf310d6ae ;
+; top.v                                                                                            ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/top.v                                                                                  ;                                  ;                     ;                                  ; 489a38dae4dfbc932f3c6640fc3d9865 ;
+; aes_256.sdc                                                                                      ; User-Specified SDC File (Read by the Timing Analyzer at each fitter stage)  ; F:/lab/AES_256/AES_256_V1/aes_256.sdc                                                                            ;                                  ;                     ;                                  ; 0a8f6e4c688e2cbede20399c69384db5 ;
+; reset_release_ip.ip                                                                              ; User-Specified IP File                                                      ; F:/lab/AES_256/AES_256_V1/reset_release_ip.ip                                                                    ;                                  ;                     ;                                  ; bfc79a9450e6aad06889b8f0b8931ef6 ;
+; reset_release_ip/altera_s10_user_rst_clkgate_1949/synth/altera_s10_user_rst_clkgate.sv           ; User-Specified SystemVerilog HDL File                                       ; F:/lab/AES_256/AES_256_V1/reset_release_ip/altera_s10_user_rst_clkgate_1949/synth/altera_s10_user_rst_clkgate.sv ; altera_s10_user_rst_clkgate_1949 ; reset_release_ip.ip ;                                  ; df19b35f3a793b3fc185003591176061 ;
+; reset_release_ip/synth/reset_release_ip.v                                                        ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/reset_release_ip/synth/reset_release_ip.v                                              ; reset_release_ip                 ; reset_release_ip.ip ;                                  ; 21a664091c6dbbbc2615329d7cad01db ;
+; src/aes_256_tb.v                                                                                 ; User-Specified Verilog HDL File                                             ; F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v                                                                       ;                                  ;                     ;                                  ; 84fc881ff040984110cf1a76ba5b7fd0 ;
+; f:/altera/25.3.1/quartus/libraries/megafunctions/altera_agilex_config_reset_release_endpoint.vhd ; Megafunction                                                                ; f:/altera/25.3.1/quartus/libraries/megafunctions/altera_agilex_config_reset_release_endpoint.vhd                 ; altera_work                      ;                     ;                                  ; dd37ed32b672b303e137c0817263e184 ;
+; f:/altera/25.3.1/quartus/libraries/megafunctions/altera_fabric_endpoint.vhd                      ; Encrypted Megafunction                                                      ; f:/altera/25.3.1/quartus/libraries/megafunctions/altera_fabric_endpoint.vhd                                      ; altera_work                      ;                     ;                                  ; 51e55ef30e3d781bb0fa30a5ddc80c62 ;
+; reset_release_ip/altera_s10_user_rst_clkgate_1949/synth/altera_s10_user_rst_clkgate_fm.sdc       ; User-Specified Synopsys Design Constraints File                             ; reset_release_ip/altera_s10_user_rst_clkgate_1949/synth/altera_s10_user_rst_clkgate_fm.sdc                       ;                                  ; reset_release_ip.ip ; 4eb337e3b341191dc755f0574bb63a38 ;                                  ;
++--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+----------------------------------+---------------------+----------------------------------+----------------------------------+
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity baud_generator Instance: u_baud_gen ;
++----------------+----------+--------------------------------------------+
+; Parameter Name ; Value    ; Type                                       ;
++----------------+----------+--------------------------------------------+
+; BAUD_RATE      ; 115200   ; Signed Integer                             ;
+; CLK_FREQ       ; 50000000 ; Signed Integer                             ;
+; OVERSAMPLE     ; 16       ; Signed Integer                             ;
++----------------+----------+--------------------------------------------+
+All Instances:
+u_baud_gen
+
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity nco Instance: u_baud_gen|u_nco ;
++----------------+----------+---------------------------------------+
+; Parameter Name ; Value    ; Type                                  ;
++----------------+----------+---------------------------------------+
+; ACCUM_WIDTH    ; 32       ; Signed Integer                        ;
+; BAUD_RATE      ; 115200   ; Signed Integer                        ;
+; CLK_FREQ       ; 50000000 ; Signed Integer                        ;
+; OVERSAMPLE     ; 16       ; Signed Integer                        ;
++----------------+----------+---------------------------------------+
+All Instances:
+u_baud_gen|u_nco
+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------+
+; Warnings for src/aes_256/aes_encrypt.v                                                                                                         ;
++------------+----------+-------+----------------------------------------------------------------------------------------------------------------+
+; Message ID ; Severity ; Count ; Sample Warning                                                                                                 ;
++------------+----------+-------+----------------------------------------------------------------------------------------------------------------+
+; 24541      ; Warning  ; 7     ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
+;     24541  ;          ;       ; Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" ;
++------------+----------+-------+----------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Warnings for src/aes_256/mix_col.v                                                                               ;
++------------+----------+-------+----------------------------------------------------------------------------------+
+; Message ID ; Severity ; Count ; Sample Warning                                                                   ;
++------------+----------+-------+----------------------------------------------------------------------------------+
+; 16818      ; Warning  ; 1     ; Verilog HDL warning at mix_col.v(35): block identifier is required on this block ;
++------------+----------+-------+----------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------+
+; Warnings for top.v                                                                                                                     ;
++------------+----------+-------+--------------------------------------------------------------------------------------------------------+
+; Message ID ; Severity ; Count ; Sample Warning                                                                                         ;
++------------+----------+-------+--------------------------------------------------------------------------------------------------------+
+; 13469      ; Warning  ; 1     ; Verilog HDL assignment warning at top.v(222): truncated value with size 32 to match size of target (8) ;
++------------+----------+-------+--------------------------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Design Analysis Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Synthesis
+    Info: Version 25.3.1 Build 100 12/19/2025 SC Pro Edition
+    Info: Processing started: Wed Mar 25 16:17:57 2026
+    Info: System process ID: 9304
+Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off aes_256 -c aes_256 --design_analysis
+Info: qis_default_flow_script.tcl version: #2
+Info: Initializing Synthesis...
+Info: Project = "aes_256"
+Info: Revision = "aes_256"
+Info: Running Design Analysis
+Info: Analyzing source files for Design Analysis mode
+Info (21958): Initialized Quartus Message Database
+Warning (16818): Verilog HDL warning at mix_col.v(35): block identifier is required on this block File: F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v Line: 35
+Info (18235): Library search order is as follows: "altera_s10_user_rst_clkgate_1949; reset_release_ip". Quartus will look for undefined design units in your libraries in that order. To modify the ordering, please specify a semi-colon separated library list using the assignment LIBRARY_SEARCH_ORDER.
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (24541): Verilog HDL warning at aes_encrypt.v(38): actual bit length 32 differs from formal bit length 4 for port "rnd" File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+Warning (13469): Verilog HDL assignment warning at top.v(222): truncated value with size 32 to match size of target (8) File: F:/lab/AES_256/AES_256_V1/top.v Line: 222
+Info: Quartus Prime Synthesis was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 600 megabytes
+    Info: Processing ended: Wed Mar 25 16:18:08 2026
+    Info: Elapsed time: 00:00:11
+    Info: System process ID: 9304
+
+

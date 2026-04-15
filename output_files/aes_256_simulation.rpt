@@ -1,0 +1,67 @@
+Info: Start Simulation process
+Info: RTL Simulation is invoked (generate script)
+Info: Generating simulation script only. Third-party simulator tool is not launched at this moment.
+Info: Simulation previous backup directory F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim.bak has been deleted 
+Info: Simulation previous run directory F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim backed up into F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim.bak 
+Info: Simulation run directory F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim is cleaned up
+Info: Using absolute paths for ip-setup-simulation.
+Info: Running ip-setup-simulation --quartus-project=F:/lab/AES_256/AES_256_V1/aes_256 --revision=aes_256 --output-directory=aes_256_iputf_input
+
+========= EDA Simulation Settings =====================
+
+Sim type              :  RTL
+Sim family            :  agilex5
+Sim mode              :  Generate Script Only
+Sim tool              :  Questa Altera FPGA (Verilog)
+Sim language          :  verilog
+Simulator mode        :  GUI
+Quartus root          :  f:/altera/25.3.1/quartus/bin64/
+Quartus sim root      :  f:/altera/25.3.1/quartus/eda/sim_lib
+Sim output dir        :  F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim
+Sim report file       :  F:/lab/AES_256/AES_256_V1/output_files/aes_256_simulation.rpt
+Sim transcript file   :  F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/*_transcript.log
+
+=======================================================
+
+Info: Starting simulation with Questa-Intel software
+Sourced simulation flow script f:/altera/25.3.1/quartus/common/tcl/internal/nativelink/modelsim.tcl
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/uart/nco.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/uart/nco.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/uart/nco.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/top.v" VERILOG_2001 in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/top.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/top.v, rtl_sim=1, include_incr_dir=1
+Info: Compiling source file "F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v"  in library work
+Info: compile_source_file: source_file=F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v, hdl_ver=VERILOG_2001, file_type=verilog, relative_source_file=F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v, rtl_sim=1, include_incr_dir=1
+Info: Generated Questa-Intel do file F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/aes_256_run_msim_rtl_verilog.do
+Info: To launch the third-party EDA tool and run the generated script, cd into the directory "F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim", and run the command provided in the "run_sim_command.bat" file.
+Info: Start Simulation process
+Info: RTL Simulation is invoked (run pre-existing script)
+Info: Run simulation script run_sim_command.bat
+Info: Running: run_sim_command.bat  in the directory F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim
+
+F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim>echo Simulator transcript file: F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim/questa_transcript.log 
+Simulator transcript file: F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim/questa_transcript.log
+
+F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim>echo Simulation may take a while to finish. User can review the progress of simulation in Simulator transcript file F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim/questa_transcript.log 
+Simulation may take a while to finish. User can review the progress of simulation in Simulator transcript file F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim/questa_transcript.log
+
+F:\lab\AES_256\AES_256_V1\simulation\questa\rtlsim>F:/altera/25.3.1/questa_fse/win64/vsim.exe -gui -l questa_transcript.log -do "aes_256_run_msim_rtl_verilog.do" 
+
+Info: See the messages on the console, F:/lab/AES_256/AES_256_V1/output_files/aes_256_simulation.rpt and simulator transcript file(s).

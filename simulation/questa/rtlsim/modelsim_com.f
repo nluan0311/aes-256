@@ -1,0 +1,2 @@
+-makelib altera_s10_user_rst_clkgate_1949 "F:/lab/AES_256/AES_256_V1/reset_release_ip/altera_s10_user_rst_clkgate_1949/sim/altera_s10_user_rst_clkgate.sv"   -end \
+-makelib reset_release_ip "F:/lab/AES_256/AES_256_V1/reset_release_ip/sim/reset_release_ip.v"   -end

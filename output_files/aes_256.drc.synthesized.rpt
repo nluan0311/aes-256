@@ -1,0 +1,315 @@
+Design Assistant report for aes_256
+Tue Mar 24 14:37:50 2026
+Quartus Prime Version 25.3.1 Build 100 12/19/2025 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Design Assistant (Synthesized) Results - 1 of 13 Rules Failed
+  3. RES-30134 - Registers Not Reachable from Reset Release IP
+  4. LNT-30011 - Design Contains Combinational Loops
+  5. LNT-30017 - Register Output Driving Its Own Asynchronous Control Signal Directly or Through Combinational Logic
+  6. LNT-30023 - Reset Nets with Polarity Conflict
+  7. RES-30132 - Registers May Not Be Properly Reset
+  8. RES-30133 - Embedded Memory Blocks with Initialized Content That Might be Modified Before the FPGA Enters User Mode
+  9. TMC-20052 - Paths with Post Synthesis Inferred Latches
+ 10. FLP-10500 - Non Driving Top Level Inputs Found
+ 11. LNT-30010 - Nets Driving both Reset and Clock Enable Signals
+ 12. LNT-50006 - DSP Control Signal Registers Reset Mode Mismatch
+ 13. TMC-20053 - DSP Inputs Driven by High Fan-Out Net
+ 14. TMC-20500 - Hierarchical Tree Duplication was Shallower than Possible
+ 15. TMC-20501 - Hierarchical Tree Duplication was Shallower than Requested
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Design Assistant (Synthesized) Results - 1 of 13 Rules Failed                                                                                                                          ;
++---------------------------------------------------------------------------------------------------------------------+----------+------------+--------+---------------------------------+
+; Rule                                                                                                                ; Severity ; Violations ; Waived ; Tags                            ;
++---------------------------------------------------------------------------------------------------------------------+----------+------------+--------+---------------------------------+
+; RES-30134 - Registers Not Reachable from Reset Release IP                                                           ; Medium   ; 119        ; 0      ; reset-usage, reset-reachability ;
+; LNT-30011 - Design Contains Combinational Loops                                                                     ; High     ; 0          ; 0      ; nonstandard-timing              ;
+; LNT-30017 - Register Output Driving Its Own Asynchronous Control Signal Directly or Through Combinational Logic     ; Medium   ; 0          ; 0      ; nonstandard-timing              ;
+; LNT-30023 - Reset Nets with Polarity Conflict                                                                       ; Medium   ; 0          ; 0      ; reset-usage                     ;
+; RES-30132 - Registers May Not Be Properly Reset                                                                     ; Medium   ; 0          ; 0      ; reset-usage, reset-reachability ;
+; RES-30133 - Embedded Memory Blocks with Initialized Content That Might be Modified Before the FPGA Enters User Mode ; Medium   ; 0          ; 0      ; ram, reset-usage                ;
+; TMC-20052 - Paths with Post Synthesis Inferred Latches                                                              ; Medium   ; 0          ; 0      ; nonstandard-timing, latch       ;
+; FLP-10500 - Non Driving Top Level Inputs Found                                                                      ; Low      ; 0          ; 0      ; system                          ;
+; LNT-30010 - Nets Driving both Reset and Clock Enable Signals                                                        ; Low      ; 0          ; 0      ; reset-usage                     ;
+; LNT-50006 - DSP Control Signal Registers Reset Mode Mismatch                                                        ; Low      ; 0          ; 0      ; dsp, reset-usage                ;
+; TMC-20053 - DSP Inputs Driven by High Fan-Out Net                                                                   ; Low      ; 0          ; 0      ; dsp                             ;
+; TMC-20500 - Hierarchical Tree Duplication was Shallower than Possible                                               ; Low      ; 0          ; 0      ; register-duplication, synthesis ;
+; TMC-20501 - Hierarchical Tree Duplication was Shallower than Requested                                              ; Low      ; 0          ; 0      ; register-duplication, synthesis ;
++---------------------------------------------------------------------------------------------------------------------+----------+------------+--------+---------------------------------+
+
+
+Status:		FAIL
+Severity:		Medium
+Number of violations: 	119
+Rule Parameters:      	max_violations = 5000
++-----------------------------------------------------------+
+; RES-30134 - Registers Not Reachable from Reset Release IP ;
++--------------------------------+--------------------------+
+; Register Node                  ; Waived                   ;
++--------------------------------+--------------------------+
+; blink_cnt[24]                  ;                          ;
+; blink_cnt[17]                  ;                          ;
+; tx_start                       ;                          ;
+; u_uart_tx|bit_count[1]         ;                          ;
+; u_uart_tx|bit_count[0]         ;                          ;
+; u_uart_tx|bit_count[2]         ;                          ;
+; u_uart_tx|state.S_STOP         ;                          ;
+; u_uart_tx|state.S_START        ;                          ;
+; u_uart_tx|tick_count[3]        ;                          ;
+; u_uart_tx|tick_count[1]        ;                          ;
+; u_uart_tx|tick_count[0]        ;                          ;
+; u_uart_tx|tick_count[2]        ;                          ;
+; blink_cnt[18]                  ;                          ;
+; u_uart_tx|state.S_IDLE         ;                          ;
+; u_uart_tx|state.S_DATA         ;                          ;
+; byte_to_send[5]                ;                          ;
+; byte_to_send[2]                ;                          ;
+; byte_to_send[6]                ;                          ;
+; byte_to_send[4]                ;                          ;
+; byte_to_send[3]                ;                          ;
+; byte_to_send[0]                ;                          ;
+; byte_to_send[1]                ;                          ;
+; led_ready~reg0                 ;                          ;
+; blink_cnt[0]                   ;                          ;
+; blink_cnt[1]                   ;                          ;
+; blink_cnt[2]                   ;                          ;
+; blink_cnt[3]                   ;                          ;
+; blink_cnt[4]                   ;                          ;
+; blink_cnt[5]                   ;                          ;
+; blink_cnt[6]                   ;                          ;
+; blink_cnt[7]                   ;                          ;
+; blink_cnt[19]                  ;                          ;
+; blink_cnt[8]                   ;                          ;
+; blink_cnt[9]                   ;                          ;
+; blink_cnt[10]                  ;                          ;
+; blink_cnt[11]                  ;                          ;
+; blink_cnt[12]                  ;                          ;
+; blink_cnt[13]                  ;                          ;
+; u_baud_gen|u_nco|accum_reg[1]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[2]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[3]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[4]  ;                          ;
+; blink_cnt[20]                  ;                          ;
+; u_baud_gen|u_nco|accum_reg[5]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[6]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[7]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[8]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[9]  ;                          ;
+; u_baud_gen|u_nco|accum_reg[10] ;                          ;
+; u_baud_gen|u_nco|accum_reg[11] ;                          ;
+; u_baud_gen|u_nco|accum_reg[12] ;                          ;
+; u_baud_gen|u_nco|accum_reg[13] ;                          ;
+; u_baud_gen|u_nco|accum_reg[14] ;                          ;
+; blink_cnt[21]                  ;                          ;
+; u_baud_gen|u_nco|accum_reg[15] ;                          ;
+; u_baud_gen|u_nco|accum_reg[16] ;                          ;
+; u_baud_gen|u_nco|accum_reg[17] ;                          ;
+; u_baud_gen|u_nco|accum_reg[18] ;                          ;
+; u_baud_gen|u_nco|accum_reg[19] ;                          ;
+; u_baud_gen|u_nco|accum_reg[20] ;                          ;
+; u_baud_gen|u_nco|accum_reg[21] ;                          ;
+; u_baud_gen|u_nco|accum_reg[22] ;                          ;
+; u_baud_gen|u_nco|accum_reg[23] ;                          ;
+; u_baud_gen|u_nco|accum_reg[24] ;                          ;
+; blink_cnt[22]                  ;                          ;
+; u_baud_gen|u_nco|accum_reg[25] ;                          ;
+; u_baud_gen|u_nco|accum_reg[26] ;                          ;
+; u_baud_gen|u_nco|accum_reg[27] ;                          ;
+; u_baud_gen|u_nco|accum_reg[28] ;                          ;
+; u_baud_gen|u_nco|accum_reg[29] ;                          ;
+; u_baud_gen|u_nco|accum_reg[30] ;                          ;
+; u_baud_gen|u_nco|accum_reg[31] ;                          ;
+; u_uart_rx|state.S_IDLE         ;                          ;
+; u_uart_rx|bit_count[1]         ;                          ;
+; u_uart_rx|bit_count[0]         ;                          ;
+; blink_cnt[23]                  ;                          ;
+; u_uart_rx|sample_count[0]      ;                          ;
+; u_uart_rx|sample_count[1]      ;                          ;
+; u_uart_rx|sample_count[2]      ;                          ;
+; u_uart_rx|sample_count[3]      ;                          ;
+; u_uart_rx|bit_count[2]         ;                          ;
+; u_uart_rx|state.S_START        ;                          ;
+; u_uart_rx|state.S_DATA         ;                          ;
+; u_uart_rx|state.S_STOP         ;                          ;
+; rx_count[4]                    ;                          ;
+; rx_count[3]                    ;                          ;
+; blink_cnt[14]                  ;                          ;
+; rx_count[2]                    ;                          ;
+; rx_count[1]                    ;                          ;
+; state.S_WAIT_RX                ;                          ;
+; state.S_FOOTER                 ;                          ;
+; state.S_RES_LBL                ;                          ;
+; state.S_RES_VAL                ;                          ;
+; state.S_KEY_LBL                ;                          ;
+; state.S_KEY_VAL                ;                          ;
+; state.S_HEADER                 ;                          ;
+; char_index[6]                  ;                          ;
+; blink_cnt[15]                  ;                          ;
+; state.S_PT_LBL                 ;                          ;
+; state.S_PT_VAL                 ;                          ;
+; aes_wait_cnt[4]                ;                          ;
+; aes_wait_cnt[3]                ;                          ;
+; aes_wait_cnt[2]                ;                          ;
+; aes_wait_cnt[1]                ;                          ;
+; aes_wait_cnt[0]                ;                          ;
+; tx_ctrl_state.01               ;                          ;
+; tx_ctrl_state.10               ;                          ;
+; tx_ctrl_state.00               ;                          ;
+; blink_cnt[16]                  ;                          ;
+; char_index[4]                  ;                          ;
+; char_index[2]                  ;                          ;
+; char_index[3]                  ;                          ;
+; char_index[5]                  ;                          ;
+; rx_count[0]                    ;                          ;
+; state.S_AES_WAIT               ;                          ;
+; char_index[0]                  ;                          ;
+; char_index[1]                  ;                          ;
+; state.S_PROMPT_STR             ;                          ;
+; send_byte_cmd                  ;                          ;
++--------------------------------+--------------------------+
+
+
+Status:		PASS
+Severity:		High
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++-------------------------------------------------+
+; LNT-30011 - Design Contains Combinational Loops ;
++-------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++-----------------------------------------------------------------------------------------------------------------+
+; LNT-30017 - Register Output Driving Its Own Asynchronous Control Signal Directly or Through Combinational Logic ;
++-----------------------------------------------------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++-----------------------------------------------+
+; LNT-30023 - Reset Nets with Polarity Conflict ;
++-----------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++-------------------------------------------------+
+; RES-30132 - Registers May Not Be Properly Reset ;
++-------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		exclude_ram_blocks_without_mif = True
++---------------------------------------------------------------------------------------------------------------------+
+; RES-30133 - Embedded Memory Blocks with Initialized Content That Might be Modified Before the FPGA Enters User Mode ;
++---------------------------------------------------------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++--------------------------------------------------------+
+; TMC-20052 - Paths with Post Synthesis Inferred Latches ;
++--------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++------------------------------------------------+
+; FLP-10500 - Non Driving Top Level Inputs Found ;
++------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++--------------------------------------------------------------+
+; LNT-30010 - Nets Driving both Reset and Clock Enable Signals ;
++--------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		DSP_Chain_Threshold = 2
+		DSP_Check_User_WYSIWYGs = True
++--------------------------------------------------------------+
+; LNT-50006 - DSP Control Signal Registers Reset Mode Mismatch ;
++--------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		DSP_High_Fanout_Net_Threshold = 500
+		DSP_Chain_Threshold = 2
+		DSP_Check_User_WYSIWYGs = True
++---------------------------------------------------+
+; TMC-20053 - DSP Inputs Driven by High Fan-Out Net ;
++---------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++-----------------------------------------------------------------------+
+; TMC-20500 - Hierarchical Tree Duplication was Shallower than Possible ;
++-----------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Low
+Number of violations: 	0
+Rule Parameters:      	max_violations = 5000
++------------------------------------------------------------------------+
+; TMC-20501 - Hierarchical Tree Duplication was Shallower than Requested ;
++------------------------------------------------------------------------+
+
+

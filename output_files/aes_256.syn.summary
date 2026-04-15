@@ -1,0 +1,9 @@
+Synthesis Status : Successful - Tue Mar 24 14:37:49 2026
+Revision Name : aes_256
+Top-level Entity Name : top
+Family : Agilex 5
+Quartus Prime Version : 25.3.1 Build 100 12/19/2025 SC Pro Edition
+Device : A5ED013BB32AE4SCS
+Logic utilization estimate (in ALMs) : 8,345 / 46,800 ( 18 % )
+Total dedicated logic registers : 2080
+Estimated DSP Blocks Post-Merging : 0

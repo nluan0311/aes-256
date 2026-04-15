@@ -1,0 +1,18 @@
+# system info reset_release_ip on 2026.03.24.14:27:03
+system_info:
+name,value
+DEVICE,A5ED013BB32AE4SCS
+DEVICE_FAMILY,Agilex 5
+GENERATION_ID,0
+#
+#
+# Files generated for reset_release_ip on 2026.03.24.14:27:03
+files:
+filepath,kind,attributes,module,is_top
+sim/reset_release_ip.v,VERILOG,CONTAINS_INLINE_CONFIGURATION,reset_release_ip,true
+altera_s10_user_rst_clkgate_1949/sim/altera_s10_user_rst_clkgate.sv,SYSTEM_VERILOG,,altera_s10_user_rst_clkgate,false
+#
+# Map from instance-path to kind of module
+instances:
+instancePath,module
+reset_release_ip.s10_user_rst_clkgate_0,altera_s10_user_rst_clkgate

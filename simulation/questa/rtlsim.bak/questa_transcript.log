@@ -1,0 +1,408 @@
+# Reading pref.tcl
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# do aes_256_run_msim_rtl_verilog.do
+# onerror {resume}
+# 
+# if {![info exists DPI_LIBRARY_ELAB]} { set DPI_LIBRARY_ELAB ""} 
+# 
+###### Libraries for IPUTF cores 
+###### End libraries for IPUTF cores 
+###### MIF file copy and HDL compilation commands for IPUTF cores 
+# 
+# set QSYS_SIMDIR aes_256_iputf_input
+# aes_256_iputf_input
+# source $QSYS_SIMDIR/mentor/msim_setup.tcl
+# [exec] file_copy
+# List Of Command Line Aliases
+# 
+# file_copy                                         -- Copy ROM/RAM files to simulation directory
+# 
+# dev_com                                           -- Compile device library files
+# 
+# com                                               -- Compile the design files in correct order
+# 
+# elab                                              -- Elaborate top level design
+# 
+# elab_debug                                        -- Elaborate the top level design with -voptargs=+acc option
+# 
+# ld                                                -- Compile all the design files and elaborate the top level design
+# 
+# ld_debug                                          -- Compile all the design files and elaborate the top level design with  -voptargs=+acc
+# 
+# 
+# 
+# List Of Variables
+# 
+# TOP_LEVEL_NAME                                    -- Top level module name.
+#                                                      For most designs, this should be overridden
+#                                                      to enable the elab/elab_debug aliases.
+# 
+# SYSTEM_INSTANCE_NAME                              -- Instantiated system module name inside top level module.
+# 
+# QSYS_SIMDIR                                       -- Qsys base simulation directory.
+# 
+# QUARTUS_INSTALL_DIR                               -- Quartus installation directory.
+# 
+# USER_DEFINED_COMPILE_OPTIONS                      -- User-defined compile options, added to com/dev_com aliases.
+# 
+# USER_DEFINED_VHDL_COMPILE_OPTIONS                 -- User-defined vhdl compile options, added to com/dev_com aliases.
+# 
+# USER_DEFINED_VERILOG_COMPILE_OPTIONS              -- User-defined verilog compile options, added to com/dev_com aliases.
+# 
+# USER_DEFINED_ELAB_OPTIONS                         -- User-defined elaboration options, added to elab/elab_debug aliases.
+# 
+# SILENCE                                           -- Set to true to suppress all informational and/or warning messages in the generated simulation script. 
+# 
+# PRECOMP_DEVICE_LIB_FILE                           -- Precompiled device library file.
+#                                                     Use this variable to provide modelsim.ini or tcl containing device library mapping and dev_com will be skipped
+#                                                     If value is empty, device libraries will be compiled local
+# 
+# FORCE_MODELSIM_AE_SELECTION                       -- Set to true to force to select Modelsim AE always.
+# dev_com
+# [exec] dev_com
+# ** Note: (qrun-220) 'modelsim.ini' is used as the ini file.
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# 
+# 
+# Start time: 16:29:26 on Mar 25,2026
+# 
+# vlog -reportprogress 300 -sv -suppress 13338 F:/altera/25.3.1/quartus/eda/sim_lib/simsf_dpi.cpp -work ./libraries/work -statslog ./libraries/stats_log -csession=incr -csessiondir ./libraries/sessions 
+# 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# 
+# -- Compiling DPI/PLI C++ file F:/altera/25.3.1/quartus/eda/sim_lib/simsf_dpi.cpp
+# 
+# End time: 16:29:26 on Mar 25,2026, Elapsed time: 0:00:00
+# 
+# Errors: 0, Warnings: 0
+# 
+# *** Summary *********************************************
+#     qrun: Errors:   0, Warnings:   0
+#     vlog: Errors:   0, Warnings:   0
+#   Totals: Errors:   0, Warnings:   0
+# com
+# [exec] com
+# ** Note: (qrun-220) 'modelsim.ini' is used as the ini file.
+# Mapping library 'altera_s10_user_rst_clkgate_1949' to './libraries/altera_s10_user_rst_clkgate_1949'.
+# ** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+# Mapping library 'reset_release_ip' to './libraries/reset_release_ip'.
+# ** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:58 on Mar 25,2026
+# vlog -reportprogress 300 -sv -suppress 13338 F:/lab/AES_256/AES_256_V1/reset_release_ip/altera_s10_user_rst_clkgate_1949/sim/altera_s10_user_rst_clkgate.sv -work ./libraries/altera_s10_user_rst_clkgate_1949 -statslog ./libraries/stats_log -csession=incr -csessiondir ./libraries/sessions 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module altera_s10_user_rst_clkgate
+# 
+# Top level modules:
+# 	altera_s10_user_rst_clkgate
+# End time: 16:29:58 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:58 on Mar 25,2026
+# vlog -reportprogress 300 -sv -suppress 13338 F:/lab/AES_256/AES_256_V1/reset_release_ip/sim/reset_release_ip.v -work ./libraries/reset_release_ip -statslog ./libraries/stats_log -csession=incr -csessiondir ./libraries/sessions 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module reset_release_ip
+# 
+# Top level modules:
+# 	reset_release_ip
+# End time: 16:29:58 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# *** Summary *********************************************
+#     qrun: Errors:   0, Warnings:   0
+#     vlog: Errors:   0, Warnings:   0
+#   Totals: Errors:   0, Warnings:   0
+# 
+###### End MIF file copy and HDL compilation commands for IPUTF cores 
+# 
+# vmap pdipss_work ./libraries/work/
+# Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
+# vmap pdipss_work ./libraries/work/ 
+# ** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+# Modifying modelsim.ini
+# 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
+# vmap work rtl_work 
+# ** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+# Modifying modelsim.ini
+# 
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:58 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/shift_rows.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module shift_rows
+# 
+# Top level modules:
+# 	shift_rows
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/sbox.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module sbox_32bit
+# -- Compiling module sbox
+# 
+# Top level modules:
+# 	sbox_32bit
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/rcon.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module rcon
+# 
+# Top level modules:
+# 	rcon
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/mix_col.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module mix_col
+# 
+# Top level modules:
+# 	mix_col
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module g_transform
+# 
+# Top level modules:
+# 	g_transform
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/aes_256+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module aes_encrypt
+# 
+# Top level modules:
+# 	aes_encrypt
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/uart/uart_tx.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	uart_tx
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/uart/uart_rx.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module uart_rx
+# 
+# Top level modules:
+# 	uart_rx
+# End time: 16:29:59 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/uart/nco.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:29:59 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/uart/nco.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module nco
+# 
+# Top level modules:
+# 	nco
+# End time: 16:30:00 on Mar 25,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:30:00 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src/uart+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/uart/baud_generator.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module baud_generator
+# 
+# Top level modules:
+# 	baud_generator
+# End time: 16:30:00 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/top.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:30:00 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/top.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module tb_aes_256
+# 
+# Top level modules:
+# 	tb_aes_256
+# End time: 16:30:00 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vlog  -work work    +incdir+F:/lab/AES_256/AES_256_V1/src+F:/lab/AES_256/AES_256_V1 {F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 16:30:00 on Mar 25,2026
+# vlog -reportprogress 300 -work work "+incdir+F:/lab/AES_256/AES_256_V1/src+F:/lab/AES_256/AES_256_V1" F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module tb_aes_256
+# 
+# Top level modules:
+# 	tb_aes_256
+# End time: 16:30:00 on Mar 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# if {![info exists ELAB_OPTIONS]} { set ELAB_OPTIONS ""} 
+# if {![info exists DPI_LIBRARIES_ELAB]} { set DPI_LIBRARIES_ELAB ""} 
+# 
+# if {![info exists logical_libraries]} { set logical_libraries ""} 
+# set pd_libs ""
+# foreach library $logical_libraries { append pd_libs " -L $library" }
+# if {$pd_libs != "" } {
+#     append pd_libs " -L pdipss_work"
+# }
+#  -L work -L work_lib -L lpm_ver -L sgate_ver -L altera_ver -L altera_mf_ver -L altera_lnsim_ver -L tennm_ver -L tennm_sm_hps_ver -L tennm_sm4_hssi_ver -L tennm_revb_hvio_ver -L tennm_revb_io96_ver -L altera_s10_user_rst_clkgate_1949 -L reset_release_ip -L pdipss_work
+# 
+# eval "vsim -t 1ps $pd_libs -L work -L rtl_work -voptargs=\"+acc\"   $ELAB_OPTIONS $DPI_LIBRARIES_ELAB tb_aes_256"
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -t 1ps -L work -L work_lib -L lpm_ver -L sgate_ver -L altera_ver -L altera_mf_ver -L altera_lnsim_ver -L tennm_ver -L tennm_sm_hps_ver -L tennm_sm4_hssi_ver -L tennm_revb_hvio_ver -L tennm_revb_io96_ver -L altera_s10_user_rst_clkgate_1949 -L reset_release_ip -L pdipss_work -L work -L rtl_work -voptargs=""+acc"" tb_aes_256 
+# Start time: 16:30:00 on Mar 25,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading work.tb_aes_256(fast)
+# Loading work.aes_encrypt(fast)
+# Loading work.g_transform(fast)
+# Loading work.sbox(fast)
+# Loading work.rcon(fast)
+# Loading work.shift_rows(fast)
+# Loading work.mix_col(fast)
+# Loading work.sbox_32bit(fast)
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[0]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[2]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[4]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[6]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[8]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[10]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# ** Warning: (vsim-3015) [PCDPC] - Port size (4) does not match connection size (32) for port 'rnd'. The port definition is at: F:/lab/AES_256/AES_256_V1/src/aes_256/g_transform.v(4).
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_256/uut/rounds[12]/g_transform/g_transform_inst File: F:/lab/AES_256/AES_256_V1/src/aes_256/aes_encrypt.v Line: 38
+# Loading C:/Users/LUANTR~1/AppData/Local/Temp\LUANTRAN N@DESKTOP-NSE7BVV_dpi_14500\win64_gcc-7.4.0\vsim_auto_compile.dll
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# echo Press Enter key to get the command prompt...
+# Press Enter key to get the command prompt...
+# run -all
+# ================================================================
+#                  STARTING AES-256 VERIFICATION                  
+# ================================================================
+# 
+# ----------------------------------------------------------------
+#   -> [INITIAL]   AddRoundKey = 00102030405060708090a0b0c0d0e0f0
+#   -> [ROUND  1]  AddRoundKey = 4f63760643e0aa85efa7213201a4e705
+#   -> [ROUND  2]  AddRoundKey = 1859fbc28a1c00a078ed8aadc42f6109
+#   -> [ROUND  3]  AddRoundKey = 975c66c1cb9f3fa8a93a28df8ee10f63
+#   -> [ROUND  4]  AddRoundKey = 1c05f271a417e04ff921c5c104701554
+#   -> [ROUND  5]  AddRoundKey = c357aae11b45b7b0a2c7bd28a8dc99fa
+#   -> [ROUND  6]  AddRoundKey = 7f074143cb4e243ec10c815d8375d54c
+#   -> [ROUND  7]  AddRoundKey = d653a4696ca0bc0f5acaab5db96c5e7d
+#   -> [ROUND  8]  AddRoundKey = 5aa858395fd28d7d05e1a38868f3b9c5
+#   -> [ROUND  9]  AddRoundKey = 4a824851c57e7e47643de50c2af3e8c9
+#   -> [ROUND 10]  AddRoundKey = c14907f6ca3b3aa070e9aa313b52b5ec
+#   -> [ROUND 11]  AddRoundKey = 5f9c6abfbac634aa50409fa766677653
+#   -> [ROUND 12]  AddRoundKey = 516604954353950314fb86e401922521
+#   -> [ROUND 13]  AddRoundKey = 627bceb9999d5aaac945ecf423f56da5
+#   -> [ROUND 14]  AddRoundKey = 8ea2b7ca516745bfeafc49904b496089 (Ciphertext)
+# 
+# [RESULT] PASS
+# 
+# ----------------------------------------------------------------
+#   -> [INITIAL]   AddRoundKey = 00000000000000000000000000000000
+#   -> [ROUND  1]  AddRoundKey = 63636363636363636363636363636363
+#   -> [ROUND  2]  AddRoundKey = 99989898999898989998989899989898
+#   -> [ROUND  3]  AddRoundKey = a715155ea715155ea715155ea715155e
+#   -> [ROUND  4]  AddRoundKey = 3d31339b5f5250f83d31339b5f5250f8
+#   -> [ROUND  5]  AddRoundKey = b1b5f44247cde467b1b5f44247cde467
+#   -> [ROUND  6]  AddRoundKey = 3ea2699124dd31725cc10af246be5211
+#   -> [ROUND  7]  AddRoundKey = 548aa1b524bb216bf82cb7335ff279b1
+#   -> [ROUND  8]  AddRoundKey = 9a6d4f805c313969bea7ce61f4126cbd
+#   -> [ROUND  9]  AddRoundKey = e3e0d7b4870226dc2cf5c2f861a5272f
+#   -> [ROUND 10]  AddRoundKey = ef83ee19faf56e0535d8897cd3ba29a7
+#   -> [ROUND 11]  AddRoundKey = 021d21888fb90f8422bc5c9a807ee6d6
+#   -> [ROUND 12]  AddRoundKey = 4f435cee40b33e66875b6b6536054c97
+#   -> [ROUND 13]  AddRoundKey = 27ba9f2f2bb3647ec87d106a15916306
+#   -> [ROUND 14]  AddRoundKey = dc95c078a2408989ad48a21492842087 (Ciphertext)
+# 
+# [RESULT] PASS
+# 
+# ----------------------------------------------------------------
+#   -> [INITIAL]   AddRoundKey = fffeefe9c2c3c6c6c3c9c5c4989a989c
+#   -> [ROUND  1]  AddRoundKey = 7331535606393aa48de89b08c0c098cb
+#   -> [ROUND  2]  AddRoundKey = 68ffd4d2a7279c199a2abe40eec947a6
+#   -> [ROUND  3]  AddRoundKey = e1bc44865f1dacdf24a8779420f955f5
+#   -> [ROUND  4]  AddRoundKey = 003087ab576c15ce3fb654af6ca08876
+#   -> [ROUND  5]  AddRoundKey = eb77b634c1c0273de193df9abdc858f7
+#   -> [ROUND  6]  AddRoundKey = 96b8152db6f5b6c58c547f60acb94043
+#   -> [ROUND  7]  AddRoundKey = 337ab1e1dfb55e849372c2df7cbe8cb2
+#   -> [ROUND  8]  AddRoundKey = 79813091a269deec293659a64fbd1d0b
+#   -> [ROUND  9]  AddRoundKey = f0eaf4e4dbe6ee63cec437b38a3df1f3
+#   -> [ROUND 10]  AddRoundKey = a58d285de48d8ef9b5c857b46226482e
+#   -> [ROUND 11]  AddRoundKey = cdd2441a260a11780ca0b3d19a512fc2
+#   -> [ROUND 12]  AddRoundKey = 8c6cd76414a1b116d0ea3f49a20effb8
+#   -> [ROUND 13]  AddRoundKey = 03028bf06575f72010ce24c68ea3e0bf
+#   -> [ROUND 14]  AddRoundKey = b4394e69ef3fe8539082cd91f29b37b2 (Ciphertext)
+# 
+# [RESULT] FAIL - Mismatch detected!
+#        Key  : 5554454368696c6c69636f6e323032365554454368696c6c69636f6e32303236
+#        PT   : aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+#        Exp  : 00000000000000000000000000000000
+#        Act  : b4394e69ef3fe8539082cd91f29b37b2
+# 
+# ================================================================
+#                        TEST SUMMARY                             
+# ================================================================
+# Total Tests Executed : 3
+# Passed Tests         : 2
+# Status: FAILED 1 TESTS.
+# ** Note: $finish    : F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v(89)
+#    Time: 1060 ns  Iteration: 1  Instance: /tb_aes_256
+# 1
+# Break in Module tb_aes_256 at F:/lab/AES_256/AES_256_V1/src/aes_256_tb.v line 89
+# End time: 16:35:09 on Mar 25,2026, Elapsed time: 0:05:09
+# Errors: 0, Warnings: 8

@@ -1,0 +1,36 @@
+
+State Machine - Summary
+
+State Machine - u_uart_tx|state
+Name state.S_STOP state.S_DATA state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 
+state.S_START 0 0 1 1 
+state.S_DATA 0 1 0 1 
+state.S_STOP 1 0 0 1 
+
+State Machine - u_uart_rx|state
+Name state.S_STOP state.S_DATA state.S_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 
+state.S_START 0 0 1 1 
+state.S_DATA 0 1 0 1 
+state.S_STOP 1 0 0 1 
+
+State Machine - state
+Name state.S_FOOTER state.S_RES_VAL state.S_RES_LBL state.S_KEY_VAL state.S_KEY_LBL state.S_PT_VAL state.S_PT_LBL state.S_HEADER state.S_AES_WAIT state.S_WAIT_RX state.S_PROMPT_STR 
+state.S_PROMPT_STR 0 0 0 0 0 0 0 0 0 0 0 
+state.S_WAIT_RX 0 0 0 0 0 0 0 0 0 1 1 
+state.S_AES_WAIT 0 0 0 0 0 0 0 0 1 0 1 
+state.S_HEADER 0 0 0 0 0 0 0 1 0 0 1 
+state.S_PT_LBL 0 0 0 0 0 0 1 0 0 0 1 
+state.S_PT_VAL 0 0 0 0 0 1 0 0 0 0 1 
+state.S_KEY_LBL 0 0 0 0 1 0 0 0 0 0 1 
+state.S_KEY_VAL 0 0 0 1 0 0 0 0 0 0 1 
+state.S_RES_LBL 0 0 1 0 0 0 0 0 0 0 1 
+state.S_RES_VAL 0 1 0 0 0 0 0 0 0 0 1 
+state.S_FOOTER 1 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - tx_ctrl_state
+Name tx_ctrl_state.00 tx_ctrl_state.10 tx_ctrl_state.01 
+tx_ctrl_state.00 0 0 0 
+tx_ctrl_state.01 1 0 1 
+tx_ctrl_state.10 1 1 0 

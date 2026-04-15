@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<internal_error>
+	<sub_system>ERR</sub_system>
+	<callstack>	0x7ff8bf855c80: dni_orch + 0x15c80 (?is_vds_enabled@ORCH_UTIL@@YA_NXZ + 0x34e0)
+	0x7ff8f0c242d5: ucrtbase + 0x142d5 (_execute_onexit_table + 0x155)
+	0x7ff8f0c241fa: ucrtbase + 0x141fa (_execute_onexit_table + 0x7a)
+	0x7ff8f0c241b3: ucrtbase + 0x141b3 (_execute_onexit_table + 0x33)
+	0x7ff8bf8537d0: dni_orch + 0x137d0 (?is_vds_enabled@ORCH_UTIL@@YA_NXZ + 0x1030)
+	0x7ff8bf8528ed: dni_orch + 0x128ed (?is_vds_enabled@ORCH_UTIL@@YA_NXZ + 0x14d)
+	0x7ff8bf852bcd: dni_orch + 0x12bcd (?is_vds_enabled@ORCH_UTIL@@YA_NXZ + 0x42d)
+	0x7ff8f2d09a1c: ntdll + 0x19a1c (RtlActivateActivationContextUnsafeFast + 0x11c)
+	0x7ff8f2d5bada: ntdll + 0x6bada (LdrUnloadAlternateResourceModuleEx + 0x2fa)
+	0x7ff8f2d5b536: ntdll + 0x6b536 (RtlPushFrame + 0x86)
+	0x7ff8f2d5b787: ntdll + 0x6b787 (RtlPushFrame + 0x2d7)
+	0x7ff8f2d5b787: ntdll + 0x6b787 (RtlPushFrame + 0x2d7)
+	0x7ff8f2d5b787: ntdll + 0x6b787 (RtlPushFrame + 0x2d7)
+	0x7ff8f2d5b787: ntdll + 0x6b787 (RtlPushFrame + 0x2d7)
+	0x7ff8f2d5b787: ntdll + 0x6b787 (RtlPushFrame + 0x2d7)
+	0x7ff8f2cffd09: ntdll + 0xfd09 (LdrUnloadDll + 0x119)
+	0x7ff8f2cffc83: ntdll + 0xfc83 (LdrUnloadDll + 0x93)
+	0x7ff8f08a32dd: KERNELBASE + 0x232dd (FreeLibrary + 0x1d)
+	0x7ff8cea41fc8: mega_qsysipc_jni_stub + 0x1fc8 (Java_com_altera_qsys_ipc_QsysIPCNativeInterface_nativeShutDownJNIModule + 0x6c8)
+	0x7ff8cea41908: mega_qsysipc_jni_stub + 0x1908 (Java_com_altera_qsys_ipc_QsysIPCNativeInterface_nativeShutDownJNIModule + 0x8)
+	0x1f933edd6e0:
+	0x1f995722f87:
+	0x61082e05f:
+	0x1f8ffffffff:
+	0x1f933ed951f:
+	0x61088ba47:
+	0x1f933edd3b5:
+	0x6330cff0df:
+	0x1f995722f87:
+	0x6330cff147:
+	0x1f995727fff:
+</callstack>
+	<error>*** Fatal Error: Access Violation at 00007FF8BF855C81</error>
+	<date>Tue Mar 24 14:27:07 2026
+</date>
+	<version>Version 25.3.1 Build 100 12/19/2025 SC Pro Edition</version>
+</internal_error>

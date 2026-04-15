@@ -1,0 +1,8 @@
+1 4 sbox 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 131072 0 521 0
+1 4 rcon 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 0 0 31 0
+1 11 g_transform 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 0 0 34 0
+1 10 shift_rows 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 0 0 84 0
+1 7 mix_col 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 131072 0 632 0
+1 10 sbox_32bit 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 0 0 16 0
+1 11 aes_encrypt 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 0 0 5944 0
+1 10 tb_aes_256 4 fast 59 F:/lab/AES_256/AES_256_V1/simulation/questa/rtlsim/rtl_work 0 0 180224 0 213 0

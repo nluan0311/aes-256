@@ -1,0 +1,6 @@
+- Entry: 1
+  Time: Wed Mar 25 19:46:03 2026
+  Command: F:\altera\25.3.1\questa_fse\win64\qrun.exe -reportprogress 300 -guimode -compile -noautoorder -parallel -outdir ./libraries -vlog.options -end -vcom.options -end -vlog.ext=+.vo -vlog.ext=+.vt -vcom.ext=+.vho -sv -suppress 13338 -makelib work F:/altera/25.3.1/quartus/eda/sim_lib/simsf_dpi.cpp -end 
+- Entry: 2
+  Time: Wed Mar 25 19:46:07 2026
+  Command: F:\altera\25.3.1\questa_fse\win64\qrun.exe -reportprogress 300 -guimode -compile -noautoorder -parallel -outdir ./libraries -vlog.options -end -vcom.options -end -vlog.ext=+.vo -vlog.ext=+.vt -vcom.ext=+.vho -sv -suppress 13338 -f modelsim_com.f 

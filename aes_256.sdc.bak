@@ -1,0 +1,43 @@
+#**************************************************************
+# 1. Khai báo Clock cơ bản
+#**************************************************************
+create_clock -name clk -period "50.000000 MHz" [get_ports clk]
+
+# Tự động suy luận clock từ PLL (nếu có dùng)
+#derive_pll_clocks
+
+# Tự động tính toán Clock Jitter/Uncertainty (Bắt buộc)
+derive_clock_uncertainty
+
+#**************************************************************
+# 2. Xử lý DRC: TMC-20011 và TMC-20012 (Missing Delays)
+#**************************************************************
+# Gán Dummy Delay (0ns) cho tất cả I/O để thỏa mãn công cụ phân tích tĩnh (Signoff DRC)
+set_input_delay -clock clk 0.0 [get_ports {rst_n btn_b uart_rx_pin}]
+set_output_delay -clock clk 0.0 [get_ports {uart_tx_pin led_a led_b led_ready}]
+
+#**************************************************************
+# 3. Loại bỏ I/O Asynchronous ra khỏi việc ép Timing (False Path)
+#**************************************************************
+# Mặc dù đã gán Dummy Delay ở trên, ta vẫn thiết lập False Path để 
+# báo cho Fitter biết đây là các chân giao tiếp người dùng/ngoại vi bất đồng bộ,
+# không cần tối ưu độ trễ định tuyến (routing delay).
+set_false_path -from [get_ports {rst_n btn_b uart_rx_pin}]
+set_false_path -to [get_ports {uart_tx_pin led_a led_b led_ready}]
+
+#**************************************************************
+# 4. Ràng buộc Timing cho khối JTAG (Signal Tap)
+#**************************************************************
+# 4.1. Khai báo xung nhịp TCK của JTAG (Chu kỳ 100ns = 10MHz)
+create_clock -name altera_reserved_tck -period 100.000 [get_ports {altera_reserved_tck}]
+
+# 4.2. Khai báo Input/Output Delay cho các chân dữ liệu JTAG
+# (Sử dụng mức delay tiêu chuẩn an toàn là 3ns cho cáp USB Blaster)
+set_input_delay -clock altera_reserved_tck -clock_fall 3.0 [get_ports altera_reserved_tdi]
+set_input_delay -clock altera_reserved_tck -clock_fall 3.0 [get_ports altera_reserved_tms]
+set_output_delay -clock altera_reserved_tck 3.0 [get_ports altera_reserved_tdo]
+
+# 4.3. Cắt đứt quan hệ timing giữa xung nhịp hệ thống (clk) và xung nhịp JTAG
+set_clock_groups -asynchronous \
+    -group [get_clocks {clk}] \
+    -group [get_clocks {altera_reserved_tck}]

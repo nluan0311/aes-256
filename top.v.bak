@@ -1,0 +1,269 @@
+/* TOP MODULE: AES-128 OVER UART FOR INTEL AGILEX 5
+   Diagnostic Version: BÃ¡o lá»—i Káº¹t Reset qua LED
+*/
+`timescale 1ns / 1ps
+
+module top (
+    input  wire clk,         
+    input  wire rst_n,       
+    input  wire uart_rx_pin, 
+    output wire uart_tx_pin, 
+    output reg  led_ready    
+);
+
+    // 1. Reset Release IP vÃ  Máº¡ch Ä‘á»“ng bá»™ Reset
+    wire ninit_done;
+    reset_release_ip u_reset_release (.ninit_done(ninit_done));
+    
+    wire async_rst_n_in = rst_n & ninit_done; 
+    reg rst_sync0, rst_sync1;
+    always @(posedge clk or negedge async_rst_n_in) begin
+        if (!async_rst_n_in) begin
+            rst_sync0 <= 1'b0;
+            rst_sync1 <= 1'b0;
+        end else begin
+            rst_sync0 <= 1'b1;
+            rst_sync1 <= rst_sync0;
+        end
+    end
+    wire sys_rst = ~rst_sync1;
+
+    // 2. Heartbeat LED & DIAGNOSTIC (Sá»­a táº¡i Ä‘Ã¢y)
+    // Náº¿u LED sÃ¡ng TRÆ¯NG liÃªn tá»¥c (khÃ´ng nhÃ¡y) -> Máº¡ch Ä‘ang bá»‹ káº¹t Reset!
+    // Náº¿u LED nhÃ¡y chá»›p táº¯t Ä‘á»u Ä‘áº·n -> Máº¡ch Ä‘Ã£ nháº£ Reset thÃ nh cÃ´ng, FSM Ä‘ang cháº¡y!
+    reg [24:0] blink;
+    always @(posedge clk or posedge sys_rst) begin
+        if (sys_rst) begin
+            blink <= 0;
+            led_ready <= 1'b1; // SÃ¡ng tÄ©nh khi bá»‹ giá»¯ Reset
+        end else begin
+            blink <= blink + 1'b1;
+            led_ready <= blink[24]; // NhÃ¡y khi Ä‘ang cháº¡y
+        end
+    end
+
+    // 3. UART Components
+    wire baud_tick;
+    wire [7:0] rx_data;
+    wire rx_valid, tx_busy;
+    reg  tx_start;
+    reg  [7:0] tx_data_byte;
+
+    // *CHÃš Ã*: Náº¿u board báº¡n cháº¡y 100MHz, hÃ£y sá»­a sá»‘ 50 triá»‡u thÃ nh 100000000 á»Ÿ dÆ°á»›i
+    baud_generator #(.CLK_FREQ(50000000), .BAUD_RATE(115200)) u_baud_gen (
+        .clk(clk), .rst(sys_rst), .baud_tick(baud_tick)
+    );
+
+    uart_rx u_uart_rx (
+        .clk(clk), .rst(sys_rst), .rx_pin(uart_rx_pin),
+        .baud_tick(baud_tick), .rx_done(rx_valid), .rx_data(rx_data)
+    );
+
+    uart_tx u_uart_tx (
+        .clk(clk), .rst(sys_rst), .tx_start(tx_start),
+        .baud_tick(baud_tick), .tx_data(tx_data_byte), .tx_pin(uart_tx_pin), .tx_busy(tx_busy)
+    );
+
+    // 4. AES-128 Instantiation
+    reg  [127:0] aes_key = 128'h2b7e151628aed2a6abf7158809cf4f3c; 
+    reg  [127:0] plaintext;
+    wire [127:0] ciphertext;
+
+    AES_Encryption u_aes (
+        .clk(clk), .Data_in(plaintext), .key_in(aes_key), .cipher_out(ciphertext)
+    );
+
+    // 5. ROM Text
+    function [7:0] hex2ascii;
+        input [3:0] hex;
+        begin
+            if (hex <= 9) hex2ascii = hex + 8'h30; 
+            else hex2ascii = hex + 8'h37;          
+        end
+    endfunction
+
+    function [7:0] get_char;
+        input [7:0] addr;
+        begin
+            get_char = 8'h00;
+            if (addr < 44) get_char = "-";
+            else if (addr == 44) get_char = 8'h0D;
+            else if (addr == 45) get_char = 8'h0A;
+            else if (addr == 46) get_char = "P";
+            else if (addr == 47) get_char = "l";
+            else if (addr == 48) get_char = "a";
+            else if (addr == 49) get_char = "i";
+            else if (addr == 50) get_char = "n";
+            else if (addr == 51) get_char = "t";
+            else if (addr == 52) get_char = "e";
+            else if (addr == 53) get_char = "x";
+            else if (addr == 54) get_char = "t";
+            else if (addr == 55) get_char = " ";
+            else if (addr == 56) get_char = ":";
+            else if (addr == 57) get_char = " ";
+            else if (addr == 58) get_char = 8'h0D;
+            else if (addr == 59) get_char = 8'h0A;
+            else if (addr == 60) get_char = "A";
+            else if (addr == 61) get_char = "E";
+            else if (addr == 62) get_char = "S";
+            else if (addr == 63) get_char = " ";
+            else if (addr == 64) get_char = "1";
+            else if (addr == 65) get_char = "2";
+            else if (addr == 66) get_char = "8";
+            else if (addr == 67) get_char = 8'h0D;
+            else if (addr == 68) get_char = 8'h0A;
+            else if (addr == 69) get_char = "R";
+            else if (addr == 70) get_char = "e";
+            else if (addr == 71) get_char = "s";
+            else if (addr == 72) get_char = "u";
+            else if (addr == 73) get_char = "l";
+            else if (addr == 74) get_char = "t";
+            else if (addr == 75) get_char = " ";
+            else if (addr == 76) get_char = ":";
+            else if (addr == 77) get_char = 8'h0D;
+            else if (addr == 78) get_char = 8'h0A;
+            else if (addr == 79) get_char = 8'h0D;
+            else if (addr == 80) get_char = 8'h0A;
+            else if (addr > 80 && addr < 128) get_char = "-";
+            else if (addr == 128) get_char = 8'h0D;
+            else if (addr == 129) get_char = 8'h0A;
+
+            // Welcome Message (150-179)
+            else if (addr == 150) get_char = 8'h0D;
+            else if (addr == 151) get_char = 8'h0A;
+            else if (addr >= 152 && addr <= 154) get_char = "=";
+            else if (addr == 155) get_char = " ";
+            else if (addr == 156) get_char = "R";
+            else if (addr == 157) get_char = "E";
+            else if (addr == 158) get_char = "A";
+            else if (addr == 159) get_char = "D";
+            else if (addr == 160) get_char = "Y";
+            else if (addr == 161) get_char = " ";
+            else if (addr >= 162 && addr <= 164) get_char = "=";
+            else if (addr == 165) get_char = 8'h0D;
+            else if (addr == 166) get_char = 8'h0A;
+
+            // Error Message (200-221) 
+            else if (addr == 200) get_char = 8'h0D;
+            else if (addr == 201) get_char = 8'h0A;
+            else if (addr == 202) get_char = "[";
+            else if (addr == 203) get_char = "E";
+            else if (addr == 204) get_char = "R";
+            else if (addr == 205) get_char = "R";
+            else if (addr == 206) get_char = "O";
+            else if (addr == 207) get_char = "R";
+            else if (addr == 208) get_char = "]";
+            else if (addr == 209) get_char = " ";
+            else if (addr == 210) get_char = "B";
+            else if (addr == 211) get_char = "i";
+            else if (addr == 212) get_char = "t";
+            else if (addr == 213) get_char = " ";
+            else if (addr == 214) get_char = "k";
+            else if (addr == 215) get_char = "o";
+            else if (addr == 216) get_char = " ";
+            else if (addr == 217) get_char = "d";
+            else if (addr == 218) get_char = "u";
+            else if (addr == 219) get_char = "!";
+            else if (addr == 220) get_char = 8'h0D;
+            else if (addr == 221) get_char = 8'h0A;
+        end
+    endfunction
+
+    // 6. Main FSM
+    localparam S_STARTUP      = 4'd0,
+               S_IDLE         = 4'd1,
+               S_RX_DATA      = 4'd2,
+               S_WAIT_AES     = 4'd3,
+               S_LOAD_TX      = 4'd4,
+               S_WAIT_TX      = 4'd5,
+               S_WAIT_TX_DONE = 4'd6,
+               S_PRINT_MSG    = 4'd7;
+
+    reg [3:0]  state, state_return;
+    reg [4:0]  byte_cnt;
+    reg [5:0]  aes_wait;
+    reg [2:0]  tx_step;
+    reg [7:0]  str_idx, msg_idx, msg_end;
+    reg [5:0]  nibble_idx;
+    reg [25:0] timeout_cnt; 
+
+    reg [127:0] rx_shift_reg, pt_shift, ct_shift;
+
+    always @(posedge clk or posedge sys_rst) begin
+        if (sys_rst) begin
+            state <= S_STARTUP;
+            byte_cnt <= 0;
+            tx_start <= 0;
+            tx_step <= 0;
+            timeout_cnt <= 0;
+        end else begin
+            case (state)
+                S_STARTUP: begin
+                    msg_idx <= 150; msg_end <= 166;
+                    state_return <= S_IDLE; 
+                    state <= S_PRINT_MSG;
+                    byte_cnt <= 0;
+                end
+
+                S_IDLE: begin
+                    tx_start <= 0; timeout_cnt <= 0; byte_cnt <= 0;
+                    if (rx_valid) begin
+                        rx_shift_reg <= {rx_shift_reg[119:0], rx_data};
+                        byte_cnt <= 5'd1;
+                        state <= S_RX_DATA;
+                    end
+                end
+
+                S_RX_DATA: begin
+                    if (rx_valid) begin
+                        timeout_cnt <= 0;
+                        rx_shift_reg <= {rx_shift_reg[119:0], rx_data};
+                        if (byte_cnt == 15) begin
+                            plaintext <= {rx_shift_reg[119:0], rx_data};
+                            aes_wait <= 0;
+                            state <= S_WAIT_AES;
+                        end else byte_cnt <= byte_cnt + 1'b1;
+                    end else begin
+                        if (timeout_cnt == 26'd50_000_000) begin
+                            msg_idx <= 200; msg_end <= 221;
+                            state_return <= S_IDLE;
+                            state <= S_PRINT_MSG;
+                        end else timeout_cnt <= timeout_cnt + 1'b1;
+                    end
+                end
+
+                S_WAIT_AES: begin
+                    if (aes_wait == 32) begin
+                        pt_shift <= plaintext; ct_shift <= ciphertext; 
+                        tx_step <= 0; str_idx <= 0; nibble_idx <= 0;
+                        state <= S_LOAD_TX;
+                    end else aes_wait <= aes_wait + 1'b1;
+                end
+
+                S_PRINT_MSG: begin 
+                    tx_start <= 1; tx_data_byte <= get_char(msg_idx);
+                    state <= S_WAIT_TX; state_return <= S_PRINT_MSG;
+                    
+                    if (msg_idx == msg_end) begin
+                        state_return <= S_IDLE; 
+                    end else msg_idx <= msg_idx + 1'b1;
+                end
+
+                S_LOAD_TX: begin 
+                    tx_start <= 1; state_return <= S_LOAD_TX; state <= S_WAIT_TX;
+                    case (tx_step)
+                        0: begin tx_data_byte <= get_char(str_idx); if (str_idx == 57) begin tx_step <= 3'd1; nibble_idx <= 0; end else str_idx <= str_idx + 1'b1; end
+                        1: begin tx_data_byte <= hex2ascii(pt_shift[127:124]); pt_shift <= {pt_shift[123:0], 4'h0}; if (nibble_idx == 31) begin tx_step <= 3'd2; str_idx <= 58; end else nibble_idx <= nibble_idx + 1'b1; end
+                        2: begin tx_data_byte <= get_char(str_idx); if (str_idx == 78) begin tx_step <= 3'd3; nibble_idx <= 0; end else str_idx <= str_idx + 1'b1; end
+                        3: begin tx_data_byte <= hex2ascii(ct_shift[127:124]); ct_shift <= {ct_shift[123:0], 4'h0}; if (nibble_idx == 31) begin tx_step <= 3'd4; str_idx <= 79; end else nibble_idx <= nibble_idx + 1'b1; end
+                        4: begin tx_data_byte <= get_char(str_idx); if (str_idx == 129) tx_step <= 3'd5; else str_idx <= str_idx + 1'b1; end
+                        5: begin tx_start <= 0; state <= S_IDLE; state_return <= S_IDLE; end
+                    endcase
+                end
+
+                S_WAIT_TX: begin tx_start <= 0; if (tx_busy) state <= S_WAIT_TX_DONE; end
+                S_WAIT_TX_DONE: begin if (!tx_busy) state <= state_return; end
+            endcase
+        end
+    end
+endmodule
